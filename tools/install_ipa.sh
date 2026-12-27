@@ -13,11 +13,11 @@ if [[ ! -f "$IPA" ]]; then
   exit 1
 fi
 
-SSH_KEY="/home/baykedy/.ssh/id_ed25519"
-KNOWN_HOSTS="/home/baykedy/temp/ios/build/known_hosts"
-HOST=""
+SSH_KEY="${SSH_KEY:-$HOME/.ssh/id_ed25519}"
+KNOWN_HOSTS="${KNOWN_HOSTS:-/tmp/honeycrisp_known_hosts}"
+HOST="${PHONE_HOST:-}"
 
-for candidate in 192.168.7.2 192.168.1.20; do
+for candidate in ${HOST:-192.168.7.2}; do
   if ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile="$KNOWN_HOSTS" -o ConnectTimeout=3 "root@${candidate}" "true" 2>/dev/null; then
     HOST="$candidate"
     break
