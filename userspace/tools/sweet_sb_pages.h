@@ -224,6 +224,7 @@ sb_focus_off(void)
 /* Meter: a "turn" is the main thread's work between two waits. One longer than a 60 Hz frame can drop frames. */
 static struct { unsigned n, over17, over20, over33, over50; double sum, late, max; } sb_m;
 static double sb_ms_per_tick;
+static long sb_mode;
 static uint64_t sb_turn_start, sb_window_start;
 
 static void
@@ -256,8 +257,8 @@ sb_turn(CFRunLoopObserverRef o, CFRunLoopActivity a, void *info)
 		return;
 	FILE *f = fopen("/var/tmp/sweet-sb-meter.log", "a");
 	if (f) {
-		fprintf(f, "t_ms=%.0f win_ms=%.0f turns=%u busy_ms=%.0f over17=%u over20=%u over33=%u over50=%u late_ms=%.0f max_ms=%.1f\n",
-		    (double)now * sb_ms_per_tick, window, sb_m.n, sb_m.sum, sb_m.over17, sb_m.over20, sb_m.over33, sb_m.over50,
+		fprintf(f, "mode=%ld t_ms=%.0f win_ms=%.0f turns=%u busy_ms=%.0f over17=%u over20=%u over33=%u over50=%u late_ms=%.0f max_ms=%.1f\n",
+		    sb_mode, (double)now * sb_ms_per_tick, window, sb_m.n, sb_m.sum, sb_m.over17, sb_m.over20, sb_m.over33, sb_m.over50,
 		    sb_m.late, sb_m.max);
 		fclose(f);
 	}
@@ -292,6 +293,7 @@ install_sb_pages(void)
 	if (fscanf(f, "%ld", &mode) != 1)
 		mode = 0;
 	fclose(f);
+	sb_mode = mode;
 	if (mode & 1)
 		sb_keep_views((mode & 2) != 0);
 	if (mode & 4)
