@@ -24,7 +24,9 @@ This fork upgrades the device to **iOS 26.6.2 (23G90, iPhone 11 / `iPhone12,1` /
 
 ---
 
-## Upstream `ios-sweet` Baseline
+## Upstream `ios-sweet` Baseline (historical)
+
+> **Historical note:** This section is inherited from the upstream `ios-sweet` project and describes its original iOS 16.7.16 baseline at the fork point. It is kept for attribution and engineering context. Several items listed below as unfinished or unsupported (microphone, cameras, GPS, Compass, auto-brightness, Control Center, etc.) have since been implemented in Honeycrisp — see **Honeycrisp Highlights** above for the fork's current capabilities.
 
 **Apple's iOS 16 running on a Redmi Note 10 Pro.**
 
@@ -93,7 +95,9 @@ USB CDC-ECM provides a live network connection for streamed kernel logs, key-bas
 
 Source and engineering history: [native Metal implementation](userspace/native-metal), [kernel patches](xnu/patches), [dated development notes](NOTES.md) and [records of the former side branches](docs/branches/README.md).
 
-## Still unfinished
+## Upstream `ios-sweet` — Still unfinished at fork time (historical)
+
+> The items below describe the upstream iOS 16 baseline, not the current Honeycrisp build. For current capabilities and additions, see **Honeycrisp Highlights** above.
 
 - Smooth animations and fast app opening: about 37 fps during animations (GPU wait ~7 ms + display copy ~4-8 ms per frame), and SpringBoard spends ~150 ms on the slow cores after a tap. 120 Hz panel timing is not a 120 fps UI.
 - Random modem crash on about 1 boot in 3 (Wi-Fi and SIM down until reboot); cause unknown.
