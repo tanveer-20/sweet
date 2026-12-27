@@ -12,6 +12,8 @@
  * Also (any boot with 2029): if /var/local/sweet-sb-keeppages holds N > 0, +[SBFolderView
  * countOfAdditionalPagesToKeepVisibleInOneDirection] answers N instead of 0, so SpringBoard keeps the icon views of N pages
  * on each side alive instead of building them on every page swipe (_addIconViewsForIcons / removeIconView, NOTES 2026-11-27).
+ *
+ * Also: /var/local/sweet-sb-pages switches the paging changes and the main-thread meter in sweet_sb_pages.h.
  */
 #include <CoreFoundation/CoreFoundation.h>
 #include <dlfcn.h>
@@ -21,6 +23,8 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <unistd.h>
+
+#include "sweet_sb_pages.h"
 
 #define LOG_PATH "/var/tmp/sweet-mtlfail.log"
 
@@ -86,6 +90,7 @@ __attribute__((constructor)) static void
 install(void)
 {
 	install_keep_pages();
+	install_sb_pages();
 	set_block_fn set = (set_block_fn)dlsym(RTLD_DEFAULT, "MTLSetReportFailureBlock");
 	if (!set) {
 		dlopen("/System/Library/Frameworks/Metal.framework/Metal", RTLD_LAZY);
